@@ -1,0 +1,14 @@
+# Valores locais apenas para desenvolvimento. Não utilizar em produção.
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/desafio_unifacisa}
+    username: ${DATABASE_USERNAME:guardiao}
+    password: ${DATABASE_PASSWORD:guardiao}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-local-jwt-secret-min-32-chars}
+  admin:
+    nome: ${UNIFACISA_ADMIN_NAME:Administrador}
+    email: ${UNIFACISA_ADMIN_EMAIL:admin@unifacisa.edu.br}
+    senha: ${UNIFACISA_ADMIN_PASSWORD:admin-local-dev}

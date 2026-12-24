@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: desafio-unifacisa-postgres
+    environment:
+      POSTGRES_DB: desafio_unifacisa
+      POSTGRES_USER: guardiao
+      POSTGRES_PASSWORD: guardiao
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

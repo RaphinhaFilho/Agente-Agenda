@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: desafio-unifacisa
+  profiles:
+    default: dev
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/desafio_unifacisa}
+    username: ${DATABASE_USERNAME:guardiao}
+    password: ${DATABASE_PASSWORD:guardiao}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  storage:
+    projects-directory: ${APP_STORAGE_PROJECTS_DIRECTORY:./storage/projects}
+    max-file-size-bytes: ${APP_STORAGE_MAX_FILE_SIZE_BYTES:10485760}
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  admin:
+    nome: ${UNIFACISA_ADMIN_NAME:}
+    email: ${UNIFACISA_ADMIN_EMAIL:}
+    senha: ${UNIFACISA_ADMIN_PASSWORD:}

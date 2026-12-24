@@ -1,0 +1,9 @@
+# Produção exige variáveis de ambiente. Não há fallback de segredos.
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS}
+  admin:
+    nome: ${UNIFACISA_ADMIN_NAME}
+    email: ${UNIFACISA_ADMIN_EMAIL}
+    senha: ${UNIFACISA_ADMIN_PASSWORD}
